@@ -1,0 +1,30 @@
+name: Publish to site
+
+# On every push to main: open (or update) one pull request in the site repo
+# with this tool's files. There is no build; the files are published exactly
+# as they are in this repo. If the site already has these exact files, nothing
+# happens. The site's page that loads them lives in the site repo and is not
+# touched from here.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    uses: FidelisAnalog/tool-publish/.github/workflows/publish.yml@v1
+    with:
+      tool: same-passage-ltas-difference
+      target_repo: FidelisAnalog/Documentation
+      app_client_id: ${{ vars.PUBLISH_APP_CLIENT_ID }}
+      files: |
+        spectrum-compare.js => assets/tools/spectrum-compare.js
+        spectrum-compare-dsp.js => assets/tools/spectrum-compare-dsp.js
+        spectrum-compare.css => assets/tools/spectrum-compare.css
+      merge: manual
+    secrets:
+      app_private_key: ${{ secrets.PUBLISH_APP_PRIVATE_KEY }}
